@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop?currentSchema=public&options=-c%20TimeZone=Asia/Seoul
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: 9009
+  jackson:
+    time-zone: Asia/Seoul
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Seoul
+  batch:
+    jdbc:
+      initialize-schema: never
+  task:
+    scheduling:
+      cron:
+        settlement: 0 0 0 * * *
+
+api:
+  v1: /api/v1
+
+settlement:
+  async:
+    enabled: false
+    pool-size: 5
+
+payment:
+ toss:
+   secret-key: test_sk_DnyRpQWGrNLjgKY02a6g3Kwv1M9E
+   success-url: http://localhost:8080/payments/success.html
+   fail-url: http://localhost:8080/payments/fail.html

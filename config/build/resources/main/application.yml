@@ -1,0 +1,30 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-service
+  profiles:
+    active: native,default # native file repository
+  cloud:
+    bus: # rabbitMQ 안쓸때 버스 활성화
+      enabled: false
+    config:
+      server:
+        native:
+          search-locations: file:C:\Users\Lee\Desktop\개발\study\프로그래머스 단기심화\egovframe-msa-edu-main\egovframe-msa-edu-main\backend\config\config
+#          search-locations: ${search.location:file:///${user.home}/workspace.edu/egovframe-msa-edu/config} # Windows
+#           search-locations: file://${user.home}/workspace.edu/egovframe-msa-edu/config # MacOS
+#  rabbitmq:
+#    host: ${rabbitmq.hostname:localhost}
+#    port: 5672
+#    username: guest
+#    password: guest
+#
+# config server actuator
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: busrefresh
+#
